@@ -50,14 +50,14 @@ arguments:
 ## Input file format
 `requests.txt` is 4 column tab delimited text file.
 ```
-HLA-V    exon    1    ACTG
-HLA-V    exon    1    GACT
-HLA-V    intron    1    GGTC
-HLA-V    exon    2    GATT
-HLA-V    exon    1    ACTG
-HLA-V    exon    1    GACT
-HLA-V    intron    1    GGTC
-HLA-V    exon    2    GATT
+HLA-V	exon	1	ACTG
+HLA-V	exon	1	GACT
+HLA-V	intron	1	GGTC
+HLA-V	exon	2	GATT
+HLA-V	exon	1	ACTG
+HLA-V	exon	1	GACT
+HLA-V	intron	1	GGTC
+HLA-V	exon	2	GATT
 ```
 
 ## Usage
