@@ -1,1 +1,1 @@
-Welcome to the service-feature wiki!
+Enumerated sequence feature service.
