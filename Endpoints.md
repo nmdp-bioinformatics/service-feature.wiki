@@ -1,5 +1,5 @@
 
-HTTP Method: *GET*
+HTTP Method: **GET**
 
 ---
 
@@ -26,3 +26,42 @@ Response body application/json
   "accession": 1,
   "sequence": "ACTG" 
 }
+```
+
+HTTP Method: **POST**
+
+---
+
+Request body application/json, 
+specify 
+* locus
+* term
+* rank
+* sequence
+
+*Example*
+
+```json
+{
+  "locus": "HLA-V",
+  "term": "exon",
+  "rank": 1,
+  "sequence": "ACTG"
+}
+```
+ 
+**Response**
+
+Response HTTP OK 200
+
+Response body application/json
+
+```json
+{
+  "locus": "HLA-V",
+  "term": "exon",
+  "rank": 1,
+  "accession": 1,
+  "sequence": "ACTG" 
+}
+```
