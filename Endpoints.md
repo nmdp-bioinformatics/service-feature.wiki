@@ -65,3 +65,5 @@ Response body application/json
   "sequence": "ACTG" 
 }
 ```
+
+**PUT**, **PATCH** and **DELETE** not supported. 
