@@ -3,7 +3,7 @@ Pre-requisites:
  * Install [Docker Toolbox](https://www.docker.com/products/docker-toolbox)
 
 # Non-development Local Deployment
-If you are only concerned with deploying the feature service locally but not developing code, there is a `docker-compose.yml` file that makes it very easy. It requires only 3 steps.
+The process of deploying feature service is very easy if you are only concerned with deploying the feature service locally but not developing code.
 
   * Download the [docker-compose.yml](https://github.com/nmdp-bioinformatics/service-feature/blob/master/docker/docker-compose.yml) file.
 ```
@@ -20,7 +20,7 @@ If you're using Docker Toolbox, you need to get the IP address of the machine th
 docker-machine ip default
 ```
 
-Open your browser to the address returned from Step 3. 
+Open your browser to the address returned from the last step. 
  * The service endpoint is on port 80. You should be able to find the Swagger Interface to the service there as well.
     eg. [http://192.168.99.100](http://192.168.99.100)
  * The health endpoint is on port 81.
@@ -63,5 +63,18 @@ docker build -t feature-service:1.0.5-SNAPSHOT .
 ```
 docker-compose -f docker-compose-dev.yml up -d
 ```
+  * Get the default machine's IP address. 
+If you're using Docker Toolbox, you need to get the IP address of the machine the docker services are deployed in.
+```
+docker-machine ip default
+```
+
+Open your browser to the address returned from the last step. 
+ * The service endpoint is on port 80. You should be able to find the Swagger Interface to the service there as well.
+    eg. [http://192.168.99.100](http://192.168.99.100)
+ * The health endpoint is on port 81.
+    eg. [http://192.168.99.100:81](http://192.168.99.100:81)
+ * The phpMyAdmin interface is on port 8080
+    eg. [http://192.168.99.100:8080](http://192.168.99.100:8080)
 
 # Production Deployment
