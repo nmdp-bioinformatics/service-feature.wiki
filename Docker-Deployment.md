@@ -10,11 +10,13 @@ The process of deploying feature service is very easy if you are only concerned 
 curl -LO https://github.com/nmdp-bioinformatics/service-feature/raw/master/docker/docker-compose.yml
 ```
   * Start up the docker containers.
+
 This could take a while the *first time* you deploy as the various images need to be downloaded. The subsequent startups should be a lot faster. 
 ```
 docker-compose up -d
 ```
   * Get the default machine's IP address. 
+
 If you're using Docker Toolbox, you need to get the IP address of the machine the docker services are deployed in.
 ```
 docker-machine ip default
