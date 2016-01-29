@@ -55,12 +55,6 @@ mvn clean package
 cp -v  dropwizard-jdbi/target/feature-dropwizard-jdbi-*-SNAPSHOT.jar docker/feature-dropwizard.jar
 ```
 
-  * Build the docker image from the newly built service. Don't forget the period (.) at the end.
-```
-cd docker
-docker build -t feature-service:1.0.5-SNAPSHOT .
-```
-
   * Deploy the newly-minted service.
 ```
 docker-compose -f docker-compose-dev.yml up -d
