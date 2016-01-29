@@ -78,3 +78,28 @@ Open your browser to the address returned from the last step.
     eg. [http://192.168.99.100:8080](http://192.168.99.100:8080)
 
 # Production Deployment
+
+When deploying to production there are various configuration that can be set through environment variables.
+
+```
+LOGGING_LEVEL_DEFAULT
+LOGGING_LEVEL_FEATURE
+LOG_DIR
+MYSQL_USER
+MYSQL_PASSWORD
+MYSQL_HOST
+MYSQL_PORT
+```
+
+Create a startup shell script that exports the environment settings that are different for production environment and finally a docker-compose up to start up the service. There's a suitable production docker-compose file `docker-compose-prod.yml` that's used for deploying the service and the tools together.
+
+```
+!/bin/bash
+
+export PRODUCTION_MYSQL_HOST=productiondb.feature-service.com
+
+export PRODUCTION_MYSQL_USER=root
+export PRODUCTION_MYSQL_PASSWORD=myproductionpassword
+
+docker-compose -p production -f docker-compose-prod.yml up -d
+```
