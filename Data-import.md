@@ -8,6 +8,6 @@ mysql -u root -p -h featuredb feature < service-jdbi/src/main/sql/mysql-drop.sql
 mysql -u root -p -h featuredb feature < service-jdbi/src/main/sql/mysql-create.sql
 mysql -u root -p -h featuredb feature < service-jdbi/src/main/sql/mysql-load-imgt-hla.sql
 mysql -u root -p -h featuredb feature < service-jdbi/src/main/sql/mysql-load-hgnc.sql
-mysql -u root -p -h featuredb feature < service-jdbi/src/main/sql/
+mysql -u root -p -h featuredb feature < service-jdbi/src/main/sql/mysql-load-sequence-ontology.sql 
 
 ```
