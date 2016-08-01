@@ -2,9 +2,12 @@ The source code repository contains a mysql data import script that loads loci f
 
 The source code repository also contains a [perl script](https://github.com/nmdp-bioinformatics/service-feature/blob/master/perl/mk_requests) that extracts the sequence features from the IMGT/HLA [hla.xml file](ftp://ftp.ebi.ac.uk/pub/databases/ipd/imgt/hla/xml) and registers them against the service.
 
-To create the required database tables in `feature` database on host `featuredb`.
+To create the required database tables in `feature` database on host `featuredb` and populate run the following mysql commands.
 ```
 mysql -u root -p -h featuredb feature < service-jdbi/src/main/sql/mysql-drop.sql
 mysql -u root -p -h featuredb feature < service-jdbi/src/main/sql/mysql-create.sql
-mysql -u root -p -h featuredb feature < service-jdbi/src/main/sql/mysql-load.sql 
+mysql -u root -p -h featuredb feature < service-jdbi/src/main/sql/mysql-load-imgt-hla.sql
+mysql -u root -p -h featuredb feature < service-jdbi/src/main/sql/mysql-load-hgnc.sql
+mysql -u root -p -h featuredb feature < service-jdbi/src/main/sql/
+
 ```
