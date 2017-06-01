@@ -1,69 +1,63 @@
 
-Pre-requisites:
+**Pre-requisites:**
  * Install [Docker](https://www.docker.com/get-docker)
 
 # Non-development Local Deployment
-The process of deploying feature service is very easy if you are only concerned with deploying the feature service locally but not developing code.
+The process of deploying our feature service is very easy if you are only concerned with deploying the feature service locally but not developing code.  
 
-  * Download the [docker-compose.yml](https://github.com/nmdp-bioinformatics/service-feature/blob/master/docker/docker-compose.yml) file.
+First start off by downloading the [docker-compose.yml](https://github.com/nmdp-bioinformatics/service-feature/blob/master/docker/docker-compose.yml) file with the following command.
+
 ```
 curl -LO https://github.com/nmdp-bioinformatics/service-feature/raw/master/docker/docker-compose.yml
 ```
-  * Start up the docker containers.
-
-This could take a while the *first time* you deploy as the various images need to be downloaded. The subsequent startups should be a lot faster. 
+Next, issue the docker-compose command to start up the necessary docker containers.
 ```
 docker-compose up -d
 ```
-  * Get the default machine's IP address. 
 
-If you're using Docker Toolbox, you need to get the IP address of the machine the docker services are deployed in.
-```
-docker-machine ip default
-```
+**Note:** This could take a while the *first time* you deploy as the various images need to be downloaded. The subsequent startups should be a lot faster. 
 
-Open your browser to the address returned from the last step. 
+Upon successfully completing these easy steps the feature service should then be accessible through your localhost.
  * The service endpoint is on port 80. You should be able to find the Swagger Interface to the service there as well.
-    eg. [http://192.168.99.100](http://192.168.99.100)
+   * http://localhost:80
  * The health endpoint is on port 81.
-    eg. [http://192.168.99.100:81](http://192.168.99.100:81)
+   * http://localhost:81
  * The phpMyAdmin interface is on port 8080
-    eg. [http://192.168.99.100:8080](http://192.168.99.100:8080)
+   * http://localhost:8080
 
 # Development Local Deployment
-If you are interested in modifying the feature service code, you would want to follow the following steps to deploy.
+If you are interested in modifying the feature service code, you will want to follow the following steps.
 
-Pre-requisites:
- * Java JDK 7 or 8
- * Apache Maven
- * Git
+**Pre-requisites:**
+ * [Java JDK 7 or 8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
+ * [Apache Maven](https://maven.apache.org/download.cgi)
+ * [Git](https://git-scm.com/downloads)
+ * An Integrated Development Environment of your choice.
 
-  * Checkout the code from GitHub.
+Firstly, you will need to clone the feature service repository from GitHub. You can do this easily with the following command.
 ```
 git clone https://github.com/nmdp-bioinformatics/service-feature
 ```
+Next, in your command line, move to your newly created directory.
+```
+cd service-feature
+```
+At this point you will have all of the files pertaining to the feature service. You can now bring them up in your preferred IDE and make any modifications you deem necessary for your specific use.
 
-  * Modify the software as needed.
-
-  * Build the project.
+Once you are finished with your modifications you can go ahead and build the project with the following command issued from the service-feature directory.
 ```
 mvn clean package
 ```
-
-  * Copy the JAR artifact( Database backed service) to the docker folder
+You will then need to copy the JAR artifact (Database backed service) that the above command just made for you into your docker directory. The below command does this and renames the file feature-dropwizard.jar .
 ```
-cp -v  dropwizard-jdbi/target/feature-dropwizard-jdbi-*-SNAPSHOT.jar docker/feature-dropwizard.jar
+cp -v  dropwizard-jdbi/target/feature-dropwizard-jdbi-1.0.6-SNAPSHOT.jar docker/feature-dropwizard.jar
 ```
 
-  * Deploy the newly-minted service.
+You will then be able to deploy your newly-minted service. Do so with the following command.
 ```
 docker-compose -f docker-compose-dev.yml up -d
 ```
-  * Get the default machine's IP address. 
-If you're using Docker Toolbox, you need to get the IP address of the machine the docker services are deployed in.
-```
-docker-machine ip default
-```
+
 
 Open your browser to the address returned from the last step. 
  * The service endpoint is on port 80. You should be able to find the Swagger Interface to the service there as well.
