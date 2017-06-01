@@ -1,6 +1,6 @@
 
 Pre-requisites:
- * Install [Docker Toolbox](https://www.docker.com/products/docker-toolbox)
+ * Install [Docker](https://www.docker.com/products/docker-toolbox)
 
 # Non-development Local Deployment
 The process of deploying feature service is very easy if you are only concerned with deploying the feature service locally but not developing code.
