@@ -57,15 +57,13 @@ You will then be able to deploy your newly-minted service. Do so with the follow
 ```
 docker-compose -f docker-compose-dev.yml up -d
 ```
-
-
-Open your browser to the address returned from the last step. 
- * The service endpoint is on port 80. You should be able to find the Swagger Interface to the service there as well.
-    eg. [http://192.168.99.100](http://192.168.99.100)
+The feature service should then be accessible through your localhost. 
+* The service endpoint is on port 80. You should be able to find the Swagger Interface to the service there as well.
+   * http://localhost:80
  * The health endpoint is on port 81.
-    eg. [http://192.168.99.100:81](http://192.168.99.100:81)
+   * http://localhost:81
  * The phpMyAdmin interface is on port 8080
-    eg. [http://192.168.99.100:8080](http://192.168.99.100:8080)
+   * http://localhost:8080
 
 # Production Deployment
 
