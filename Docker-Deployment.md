@@ -53,10 +53,26 @@ You will then need to copy the JAR artifact (Database backed service) that the a
 cp -v  dropwizard-jdbi/target/feature-dropwizard-jdbi-1.0.6-SNAPSHOT.jar docker/feature-dropwizard.jar
 ```
 
-You will then be able to deploy your newly-minted service. Do so with the following command.
+You will then be able to deploy your newly-minted service. Navigate to your docker directory and issue the following command.
 ```
 docker-compose -f docker-compose-dev.yml up -d
 ```
+**Potential Error:** If you happen to come across this error message there's a simple fix.
+```
+ERROR: for featuredb  Cannot start service featuredb: Mounts denied: 
+The path /data
+is not shared from OS X and is not known to Docker.
+You can configure shared paths from Docker -> Preferences... -> File Sharing.
+See https://docs.docker.com/docker-for-mac/osxfs/#namespaces for more info.
+.
+ERROR: Encountered errors while bringing up the project.
+```
+Simply open up your docker-compose-dev.yml file and find this snippet
+```
+volumes:
+    - /data:/var/lib/mysql
+```
+Delete the / in front of data, save, exit, re-run the command and voila. 
 The feature service should then be accessible through your localhost. 
 * The service endpoint is on port 80. You should be able to find the Swagger Interface to the service there as well.
    * http://localhost:80
