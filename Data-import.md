@@ -12,3 +12,34 @@ mysql -u root -p -h featuredb feature < service-jdbi/src/main/sql/mysql-load-seq
 
 ```
 ***
+## For Developers
+
+Before you import the data you must have the feature service up and running. For instructions on how to get the service up and running refer to the [Docker Depolyment](https://github.com/nmdp-bioinformatics/service-feature/wiki/Docker-Deployment) page. 
+
+* The phpMyAdmin interface is should then be available on port 8080
+  * http://localhost:8080
+
+**Note:** If you are not able to access the phpMyAdmin interface you likely need to re-map the ports in your docker-compose-dev.yml file. This file can be found inside your docker directory.
+
+Open the file and look for:
+```
+phpmyadmin:
+  image: phpmyadmin/phpmyadmin
+  container_name: myadmin
+  environment:
+   - PMA_ARBITRARY=1
+     PMA_HOST=featuredb
+  restart: always
+  ports:
+   - 8080:8080
+  links:
+  - featuredb:db
+```
+in the ports section truncate the host's port to be just 80. It should look like this 
+```
+ports:
+ - 8080:80
+```
+You should then be able to access the phpMyAdmin interface on port 8080. You will be prompted for a login
+
+
