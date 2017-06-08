@@ -45,4 +45,10 @@ You should then be able to access the phpMyAdmin interface on port 8080. You wil
 The username = root  
 The password = supersecretpwd
 
+Once logged in you will see the phpMyAdmin interface. You must click on ```feature``` seen in the sidebar on the left before you are able to import any data.
+
+Importing files from here is really simple. Find the folder containing the sql files to import. They can be found here ```service-feature/service-jdbi/src/main/sql/``` and drag the files into the phpMyAdmin window in the same order as seen in the above mysql commands.
+
+
+
 
