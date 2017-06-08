@@ -11,3 +11,4 @@ mysql -u root -p -h featuredb feature < service-jdbi/src/main/sql/mysql-load-hgn
 mysql -u root -p -h featuredb feature < service-jdbi/src/main/sql/mysql-load-sequence-ontology.sql 
 
 ```
+***
