@@ -42,4 +42,4 @@ ports:
 ```
 You should then be able to access the phpMyAdmin interface on port 8080. You will be prompted for a login
 
-
+![](http://imgur.com/a/yp3X5?)
