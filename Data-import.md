@@ -40,6 +40,9 @@ in the ports section truncate the host's port to be just 80. It should look like
 ports:
  - 8080:80
 ```
-You should then be able to access the phpMyAdmin interface on port 8080. You will be prompted for a login
+You should then be able to access the phpMyAdmin interface on port 8080. You will be prompted for a login.
 
-![](http://imgur.com/a/yp3X5?)
+The username = root  
+The password = supersecretpwd
+
+
