@@ -19,17 +19,28 @@ Before you import the data you must have the feature service up and running. For
 * The phpMyAdmin interface is should then be available on port 8080
   * http://localhost:8080
 
+### Logging In
 
 Upon reaching the phpMyAdmin interface you will be prompted for a login.
+
+![](https://user-images.githubusercontent.com/28784768/26989340-4af90482-4d18-11e7-9e3b-fa4551d0870e.png)
 
 The username = root  
 The password = supersecretpwd
 
 Once logged in you will see the phpMyAdmin interface. You must click on ```feature``` seen in the sidebar on the left before you are able to import any data.
 
+![](https://user-images.githubusercontent.com/28784768/26989228-eb9be388-4d17-11e7-9b3a-c2824c8e6676.png)
+
+### Importing Files
+
 Importing files from here is really simple. Find the folder containing the sql files to import. They can be found here ```service-feature/service-jdbi/src/main/sql/``` and drag the files into the phpMyAdmin window in the same order as seen in the above mysql commands.
 
 You can also import files by selecting the import tab on the feature page and browsing for the sql files on your computer.
+
+![](https://user-images.githubusercontent.com/28784768/26989385-757eb03a-4d18-11e7-93e5-b26e6ea4ab4c.png)
+
+
 
 
 
