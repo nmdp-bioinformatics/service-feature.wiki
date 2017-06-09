@@ -19,28 +19,8 @@ Before you import the data you must have the feature service up and running. For
 * The phpMyAdmin interface is should then be available on port 8080
   * http://localhost:8080
 
-**Note:** If you are not able to access the phpMyAdmin interface you likely need to re-map the ports in your docker-compose-dev.yml file. This file can be found inside your docker directory.
 
-Open the file and look for:
-```
-phpmyadmin:
-  image: phpmyadmin/phpmyadmin
-  container_name: myadmin
-  environment:
-   - PMA_ARBITRARY=1
-     PMA_HOST=featuredb
-  restart: always
-  ports:
-   - 8080:8080
-  links:
-  - featuredb:db
-```
-in the ports section truncate the host's port to be just 80. It should look like this 
-```
-ports:
- - 8080:80
-```
-You should then be able to access the phpMyAdmin interface on port 8080. You will be prompted for a login.
+Upon reaching the phpMyAdmin interface you will be prompted for a login.
 
 The username = root  
 The password = supersecretpwd
@@ -48,6 +28,8 @@ The password = supersecretpwd
 Once logged in you will see the phpMyAdmin interface. You must click on ```feature``` seen in the sidebar on the left before you are able to import any data.
 
 Importing files from here is really simple. Find the folder containing the sql files to import. They can be found here ```service-feature/service-jdbi/src/main/sql/``` and drag the files into the phpMyAdmin window in the same order as seen in the above mysql commands.
+
+You can also import files by selecting the import tab on the feature page and browsing for the sql files on your computer.
 
 
 
