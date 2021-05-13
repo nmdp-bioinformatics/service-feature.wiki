@@ -50,10 +50,10 @@ mvn clean package
 ```
 You will then need to copy the JAR artifact (Database backed service) that the above command just made for you into your docker directory. The below command does this and renames the file feature-dropwizard.jar .
 ```
-cp -v  dropwizard-jdbi/target/feature-dropwizard-jdbi-1.0.6-SNAPSHOT.jar docker/feature-dropwizard.jar
+cp -v  dropwizard-jdbi/target/feature-dropwizard-jdbi-1.0.9-SNAPSHOT.jar docker/feature-dropwizard.jar
 ```
 
-You will then be able to deploy your newly-minted service. Navigate to your docker directory and issue the following command.
+You will then be able to deploy your newly-minted service. Navigate to your `docker` directory and issue the following command.
 ```
 docker-compose -f docker-compose-dev.yml up -d
 ```
